@@ -4898,8 +4898,8 @@ _SETTINGS_DEFAULTS = {
     "check_for_updates": True,  # check if webui/agent repos are behind upstream
     "ignore_agent_updates": False,  # keep WebUI update notices but suppress Agent update checks
     "whats_new_summary_enabled": False,  # show an LLM-written What's New summary before diff links
-    "theme": "dark",  # light | dark | system
-    "skin": "default",  # accent color skin: default | ares | mono | slate | poseidon | sisyphus | charizard | sienna | catppuccin | nous
+    "theme": "light",  # light | dark | system — Check Brain default is light
+    "skin": "check",  # Check Polaris skin; see docs/CHECK-DESIGN-SYSTEM.md
     "font_size": "default",  # small | default | large | xlarge
     "session_jump_buttons": False,  # show Start/End transcript jump pills
     "session_endless_scroll": False,  # auto-load older transcript pages while scrolling upward
@@ -4910,9 +4910,9 @@ _SETTINGS_DEFAULTS = {
     "inflight_state_max_string_chars": 60000,  # max string length kept inside a recovery snapshot field
     "inflight_state_max_json_chars": 1500000,  # max serialized recovery snapshot payload before pruning
     "hidden_tabs": [],  # sidebar tab panel names hidden by user (e.g. ["tasks","kanban"]); chat and settings are always visible
-    "language": "en",  # UI locale code; must match a key in static/i18n.js LOCALES
+    "language": "pt",  # UI locale code; must match a key in static/i18n.js LOCALES
     "bot_name": os.getenv(
-        "HERMES_WEBUI_BOT_NAME", "Hermes"
+        "HERMES_WEBUI_BOT_NAME", "Check Brain"
     ),  # display name for the assistant
     "sound_enabled": False,  # play notification sound when assistant finishes
     "rtl": False,  # right-to-left chat layout (chat messages + composer only)
@@ -4938,7 +4938,10 @@ _SETTINGS_SKIN_VALUES = {
     "charizard",
     "sienna",
     "catppuccin",
+    "hepburn",
     "nous",
+    "neon",
+    "check",
     "geist-contrast",
 }
 _SETTINGS_LEGACY_THEME_MAP = {
@@ -4977,10 +4980,10 @@ def _normalize_appearance(theme, skin) -> tuple[str, str]:
     if legacy:
         next_theme, legacy_skin = legacy
     elif raw_theme in _SETTINGS_THEME_VALUES:
-        next_theme, legacy_skin = raw_theme, "default"
+        next_theme, legacy_skin = raw_theme, "check"
     else:
-        # Unknown themes used to exist; default to dark so upgrades stay visually stable.
-        next_theme, legacy_skin = "dark", "default"
+        # Unknown themes: Check Brain product default is light + check.
+        next_theme, legacy_skin = "light", "check"
     next_skin = (
         raw_skin
         if raw_skin in _SETTINGS_SKIN_VALUES

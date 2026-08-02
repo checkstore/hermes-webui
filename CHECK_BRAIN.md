@@ -16,8 +16,13 @@ cd /root/hermes-webui && git pull && HERMES_HOME=/root/.hermes ./ctl.sh restart
 ```
 (Quem opera o sandbox roda isso via o tooling Daytona — peça o `git pull && ctl.sh restart` ao concluir.)
 
+## Identidade visual (default)
+- **theme=`light` + skin=`check`** (Polaris admin — chrome cinza, cards brancos, primário quase-preto; IA em lilás).
+- Spec: [`docs/CHECK-DESIGN-SYSTEM.md`](docs/CHECK-DESIGN-SYSTEM.md).
+- `bot_name` default: `Check Brain`; locale default: `pt`.
+
 ## Guias úteis deste repo
-`ARCHITECTURE.md`, `DESIGN.md`, `THEMES.md` (temas/skins via CSS custom properties), `api/auth.py` (auth — hoje desligada no Check Brain).
+`ARCHITECTURE.md`, `docs/CHECK-DESIGN-SYSTEM.md`, `THEMES.md` (temas/skins via CSS custom properties), `api/auth.py` (auth — hoje desligada no Check Brain).
 
 ## Projeto completo
 Visão, arquitetura e desafios: repo **`checkstore/hermes-brain`** (`VISION.md`, `STATUS.md`).

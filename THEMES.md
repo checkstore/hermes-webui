@@ -58,10 +58,11 @@ absent for light. System mode tracks the OS preference at runtime.
 | **Catppuccin** | Catppuccin Latte/Mocha palette with Mauve accent. |
 | **Nous** | Steel-blue accent with dashed technical surfaces. |
 | **Geist Contrast** (`geist-contrast`) | Geist-inspired monochrome surfaces with a restrained dark-mode `#FFF175` accent. |
+| **Check** (`check`) | Plataforma Check / Polaris admin. Chrome cinza, cards brancos, primário quase-preto (verde-neon no dark), voz da IA em lilás. **Product default** on this Check Brain fork (`theme=light`). See [`docs/CHECK-DESIGN-SYSTEM.md`](docs/CHECK-DESIGN-SYSTEM.md). |
 
 Each skin defines paired light + dark variants so it reads cleanly on either
-theme. The skin is applied as `data-skin="<name>"` on `<html>` (the default
-skin clears the attribute).
+theme. The skin is applied as `data-skin="<name>"` on `<html>` (the Hermes
+`default` skin clears the attribute; Check Brain keeps `data-skin="check"`).
 
 ---
 
