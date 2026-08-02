@@ -5,6 +5,7 @@
 
 ### Changed
 - **Check Brain identity:** product default is now `theme=light` + `skin=check`, with `bot_name=Check Brain` and `language=pt`. New Polaris-inspired Check skin (chrome gray, white cards, near-black primary, lilac AI surfaces). Spec: `docs/CHECK-DESIGN-SYSTEM.md`.
+- **Check shell (S2):** labeled wide rail, main chat as white card on gray chrome, denser empty state — scoped to `data-skin="check"`.
 
 ## [v0.51.222] — 2026-06-02 — Release GP (stage-p4 — backend bugfix batch: title language drift + orphaned CLI sidecar prune + pin-quota lineage)
 

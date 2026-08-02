@@ -48,3 +48,12 @@ def test_check_design_system_doc_exists():
     text = doc.read_text(encoding="utf-8")
     assert "theme=light" in text and "skin=check" in text
     assert "Inter" in text
+
+
+def test_check_shell_s2_labeled_rail_and_main_card():
+    """S2 shell: wide labeled rail + main chat card on gray chrome."""
+    assert "Repurpose .has-tooltip::after as an inline Polaris label" in CSS
+    assert "position:static!important" in CSS
+    assert ':root[data-skin="check"] .main-view' in CSS or '#mainChat.main-view' in CSS
+    assert 'content:"Check Brain"' in CSS  # rail brand label
+    assert "justify-content:flex-start!important" in CSS  # dense empty state

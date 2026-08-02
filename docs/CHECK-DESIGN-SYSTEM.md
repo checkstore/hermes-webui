@@ -54,12 +54,14 @@ A skin define tokens Check em HSL e mapeia para as vars legadas do WebUI
 - Labels: 12px / 500.
 - Sem serif.
 
-## Shell
+## Shell (S2)
 
-- Sidebar/rail: chrome `--sidebar-background`.
-- Item ativo: fundo branco (light) + sombra suave Polaris.
-- Main/chat/settings cards: superfície `--card`, raio 12px, borda 1px,
-  `shadow-polaris`.
+- App chrome: `--background` (`#F1F1F1`); sem página branca full-bleed.
+- Rail expandida (≥641px): ~220px, labels via `data-tooltip`, item ativo
+  branco + `shadow-polaris` (assinatura nav Polaris).
+- Sidebar de sessões: chrome `#EBEBEB`, sem borda à direita.
+- Main (`#mainChat.main-view`): card branco raio 12px sobre o chrome.
+- Empty state denso (admin): título 18px, sem hero/logo dourado Hermes.
 - Mensagens do assistente / activity: família `--ai-*` (nunca a primária).
 - Bolha do usuário: `primary` / `primary-foreground`.
 
