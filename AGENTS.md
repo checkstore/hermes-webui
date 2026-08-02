@@ -78,3 +78,46 @@ python3 bootstrap.py
 
 Do not include private machine instructions in this tracked file. Use a
 git-ignored local note for personal workflow details.
+
+## Cursor Cloud specific instructions
+
+### Scope for UI personalization
+
+Do **not** install Hermes Agent just to work on WebUI appearance, layout,
+themes, skins, i18n, or static JS/CSS. That is overkill for UI work. Run the
+WebUI agent-free (same pattern as `tests/browser_smoke.py` / CI).
+
+Chat, memory, skills, and provider onboarding need Hermes Agent on the same
+host — deploy WebUI next to an existing Agent install for that path. Prefer
+the operator's existing Agent host over a second Agent install in the cloud VM.
+
+### Agent-free UI server (default for this environment)
+
+```bash
+mkdir -p /tmp/hermes-webui-dev/{home,state/no-agent,workspace}
+HERMES_HOME=/tmp/hermes-webui-dev/home \
+HERMES_WEBUI_STATE_DIR=/tmp/hermes-webui-dev/state \
+HERMES_WEBUI_AGENT_DIR=/tmp/hermes-webui-dev/state/no-agent \
+HERMES_WEBUI_WORKSPACE=/tmp/hermes-webui-dev/workspace \
+HERMES_WEBUI_PORT=8789 \
+HERMES_WEBUI_SKIP_ONBOARDING=1 \
+.venv/bin/python server.py
+```
+
+Health: `curl http://127.0.0.1:8789/health` → `{"status":"ok",...}`.
+
+Appearance personalization (theme/skin/bot name/language) is via Settings →
+Aparência / `POST /api/settings` and does not require Agent. See `THEMES.md`
+and `TESTING.md` for lint/test commands (`npm run lint:runtime`,
+`python3 scripts/ruff_lint.py --diff origin/master`,
+`pytest tests/ -v --timeout=60`).
+
+### Gotchas
+
+- Ensure `~/.local/bin` is on `PATH` (user pip installs `pytest`/`ruff` there).
+- Pin optional MCP SDK to `mcp>=1.9,<2` — `mcp` 2.x removed `Server.list_tools`
+  and breaks `tests/test_mcp_server.py` / `mcp_server.py`.
+- `python3-venv` is required for `.venv`; bootstrap/`server.py` can also use
+  the venv once created.
+- Prefer isolated `/tmp/hermes-webui-dev/*` state; never touch a real
+  `~/.hermes` unless the human explicitly asks.
