@@ -34,10 +34,11 @@ def post(path, body=None):
 # ── Theme settings ───────────────────────────────────────────────────────
 
 def test_settings_default_theme():
-    """Default theme should be 'dark'."""
+    """Default theme should be 'light' (Check Brain product default)."""
     d, status = get("/api/settings")
     assert status == 200
-    assert d.get("theme") == "dark"
+    assert d.get("theme") == "light"
+    assert d.get("skin") == "check"
 
 
 def test_settings_set_theme_light_persists():
@@ -116,27 +117,27 @@ def test_settings_legacy_monokai_maps_to_sisyphus_skin():
         post("/api/settings", {"theme": "dark", "skin": "default"})
 
 
-def test_settings_unknown_theme_falls_back_to_dark_default():
-    """Unknown themes should normalize to a safe canonical appearance."""
+def test_settings_unknown_theme_falls_back_to_check_default():
+    """Unknown themes should normalize to the Check Brain product default."""
     try:
         d, status = post("/api/settings", {"theme": "my-custom-theme"})
         assert status == 200
         d2, _ = get("/api/settings")
-        assert d2.get("theme") == "dark"
-        assert d2.get("skin") == "default"
+        assert d2.get("theme") == "light"
+        assert d2.get("skin") == "check"
     finally:
-        post("/api/settings", {"theme": "dark", "skin": "default"})
+        post("/api/settings", {"theme": "light", "skin": "check"})
 
 
-def test_settings_invalid_skin_falls_back_to_default():
-    """Unknown skin names should normalize back to the default accent."""
+def test_settings_invalid_skin_falls_back_to_check():
+    """Unknown skin names should normalize back to the Check product skin."""
     try:
         d, status = post("/api/settings", {"skin": "not-a-skin"})
         assert status == 200
         d2, _ = get("/api/settings")
-        assert d2.get("skin") == "default"
+        assert d2.get("skin") == "check"
     finally:
-        post("/api/settings", {"skin": "default"})
+        post("/api/settings", {"skin": "check"})
 
 
 def test_load_settings_normalizes_legacy_theme_from_file(monkeypatch, tmp_path):
